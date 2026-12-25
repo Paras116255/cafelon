@@ -21,16 +21,17 @@ npm run typecheck
 | Colours, type and buttons | `src/app/globals.css` |
 | Photographs (keep the file names) | `public/images` |
 
-## Hosting on Cloudflare Pages
+## Hosting on Cloudflare
 
-The site is exported as plain files, so it needs no server. Import the GitHub repository in Cloudflare (Workers & Pages) with:
+The site is exported as plain files, so it needs no server. `wrangler.jsonc` tells Cloudflare to publish the `out` folder. Import the GitHub repository in Cloudflare (Workers & Pages) with:
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Next.js (Static HTML Export) |
 | Build command | `npm run build` |
-| Build directory | `out` |
-| Environment variable | `NEXT_PUBLIC_SITE_URL` = the live address, e.g. `https://cafelon.pages.dev` |
+| Deploy command | `npx wrangler deploy` |
+| Build variable | `NEXT_PUBLIC_SITE_URL` = the live address, starting with `https://` |
+
+The `name` in `wrangler.jsonc` must match the project's name in Cloudflare.
 
 Use `npm run build`, not `npx next build`: it first makes the smaller copies of each photo (`scripts/images.mjs`), which are not stored in the repository.
 

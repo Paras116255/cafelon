@@ -12,3 +12,4 @@ public/images/sized
 # Business documents, not used by the site
 *.xlsx
 *.pdf
+.wrangler
