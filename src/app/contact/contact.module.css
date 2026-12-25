@@ -1,0 +1,71 @@
+.grid {
+  display: grid;
+  gap: 4rem;
+}
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2.5rem 2rem;
+  align-content: start;
+}
+.details h2 {
+  margin-bottom: 0.625rem;
+}
+.details p {
+  color: var(--ink-soft);
+}
+.details p a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  font-size: 1.125rem;
+  color: var(--espresso);
+}
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-weight: 500;
+  color: var(--gold-deep);
+  transition: color 0.3s;
+}
+.whatsapp:hover {
+  color: var(--espresso);
+}
+.reserve {
+  scroll-margin-top: calc(var(--header) + 2rem);
+}
+@media (min-width: 40rem) {
+  .reserve {
+    padding: clamp(2rem, 4.5vw, 4.5rem);
+    background: var(--beige);
+  }
+}
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: 1fr 2.2fr;
+    gap: 5rem;
+  }
+  .details {
+    grid-template-columns: 1fr;
+  }
+}
+.mapHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+.mapHead p {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+.map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(24rem, 65svh, 40rem);
+  border: 0;
+  background: var(--beige);
+}

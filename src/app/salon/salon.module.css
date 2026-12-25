@@ -1,0 +1,135 @@
+.intro {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 64rem) {
+  .intro {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: end;
+  }
+}
+
+.services {
+  scroll-margin-top: var(--header);
+}
+.bar {
+  position: sticky;
+  z-index: 10;
+  top: var(--header);
+  background: var(--ivory);
+  border-block: 1px solid var(--line);
+}
+.bar ul {
+  display: flex;
+  gap: 2rem;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bar a {
+  display: flex;
+  align-items: center;
+  min-height: 3.75rem;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  transition: color 0.3s;
+}
+.bar a:hover {
+  color: var(--espresso);
+}
+.bar a:focus-visible {
+  outline-offset: -4px;
+}
+
+.studio {
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+.studio:nth-of-type(even) {
+  background: var(--beige);
+}
+.studioGrid {
+  display: grid;
+  gap: 2.5rem;
+}
+.photo {
+  aspect-ratio: 4 / 5;
+}
+.body {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 3rem;
+}
+.studioHead {
+  display: grid;
+  gap: 1.25rem;
+}
+.group {
+  width: 100%;
+}
+.group h3 {
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--espresso);
+}
+.group li {
+  padding-block: 1.125rem;
+  border-bottom: 1px solid var(--line);
+}
+.group h4 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.group p {
+  font-size: 0.9688rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.group .price {
+  color: var(--espresso);
+}
+@media (min-width: 40rem) {
+  .group ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+}
+@media (min-width: 64rem) {
+  .studioGrid {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 6rem;
+  }
+  .studio:nth-of-type(even) .studioGrid {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .studio:nth-of-type(even) .aside {
+    order: 2;
+  }
+  .photo {
+    position: sticky;
+    top: calc(var(--header) + 6rem);
+    aspect-ratio: auto;
+    height: min(calc(100svh - 14rem), 44rem);
+  }
+}
+
+.ranges ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(2rem, 5vw, 4.5rem);
+  margin-block: 2rem 3rem;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-variation-settings: "opsz" 24;
+  line-height: 1.2;
+}
+.quote {
+  color: var(--ink-soft);
+}
+.quote a {
+  color: var(--espresso);
+}

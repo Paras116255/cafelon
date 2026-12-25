@@ -1,0 +1,127 @@
+.form {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+.choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--espresso);
+}
+.choice label {
+  position: relative;
+  cursor: pointer;
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice span {
+  display: block;
+  padding: 1.125rem 0.75rem;
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-variation-settings: "opsz" 11;
+  line-height: 1.25;
+  text-align: center;
+  transition: background 0.4s, color 0.4s;
+}
+.choice small {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+.choice input:checked + span {
+  background: var(--espresso);
+  color: var(--ivory);
+}
+.choice input:focus-visible + span {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 4px;
+}
+
+.fields {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+}
+.field {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+.field label {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(44 29 21 / 0.55);
+  border-radius: 0;
+  font-size: 1.125rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.field input,
+.field select {
+  appearance: none;
+}
+.field select {
+  padding-right: 1.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%232c1d15' stroke-width='1.25'%3E%3Cpath d='m2 4.25 4 4 4-4'/%3E%3C/svg%3E") right center / 0.75rem no-repeat;
+  text-overflow: ellipsis;
+}
+.field textarea {
+  resize: vertical;
+}
+.field :is(input, select, textarea):focus-visible {
+  outline: 0;
+  border-color: var(--espresso);
+  box-shadow: 0 1px 0 var(--espresso);
+}
+.field[data-invalid="true"] :is(input, select) {
+  border-color: #96301f;
+}
+.error {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: #96301f;
+}
+@media (min-width: 40rem) {
+  .fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .field[data-wide="true"] {
+    grid-column: 1 / -1;
+  }
+}
+
+.submit {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+.submit p {
+  max-width: 34rem;
+  font-size: 0.9688rem;
+  color: var(--ink-soft);
+}
+.sent {
+  padding: 1.25rem 1.5rem;
+  border-left: 2px solid var(--gold-deep);
+  background: var(--ivory);
+}

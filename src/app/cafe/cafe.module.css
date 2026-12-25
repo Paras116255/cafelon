@@ -1,0 +1,36 @@
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem 1rem;
+  align-items: end;
+}
+.text {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  gap: 1.5rem;
+}
+.small {
+  aspect-ratio: 3 / 4;
+}
+.large {
+  aspect-ratio: 4 / 5;
+}
+@media (min-width: 64rem) {
+  .intro {
+    grid-template-columns: 0.8fr 1.7fr 1fr;
+    gap: 5rem;
+  }
+  .text {
+    grid-column: 2;
+    align-self: center;
+  }
+  .small {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .large {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

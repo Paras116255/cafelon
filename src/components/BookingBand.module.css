@@ -1,0 +1,35 @@
+.band {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(80svh, 44rem);
+  padding-block: var(--section);
+  isolation: isolate;
+  text-align: center;
+}
+.band img {
+  z-index: -2;
+  object-fit: cover;
+}
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(28 22 19 / 0.68);
+}
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+.content :global(.title) {
+  max-width: 14em;
+}
+.content :global(.actions) {
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+.band :global(.lede) {
+  color: rgb(247 242 234 / 0.88);
+}

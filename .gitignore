@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+
+# Made from public/images by scripts/images.mjs
+public/images/sized
+
+# Business documents, not used by the site
+*.xlsx
+*.pdf

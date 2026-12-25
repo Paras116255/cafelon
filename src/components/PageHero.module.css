@@ -1,0 +1,46 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(100svh, 60rem);
+  isolation: isolate;
+}
+.hero[data-short="true"] {
+  min-height: min(68svh, 40rem);
+}
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.media img {
+  object-fit: cover;
+  animation: settle 2.4s var(--ease);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(28 22 19 / 0.5), rgb(28 22 19 / 0.28) 35%, rgb(28 22 19 / 0.86));
+}
+.content {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: calc(var(--header) + 3rem) 6.5rem;
+}
+.side {
+  display: grid;
+  gap: 1.75rem;
+}
+.hero .side :global(.lede) {
+  color: rgb(247 242 234 / 0.9);
+}
+@media (min-width: 64rem) {
+  .content {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: end;
+    gap: 4rem;
+  }
+}
