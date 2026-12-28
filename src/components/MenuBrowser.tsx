@@ -11,10 +11,9 @@ const normalise = (s: string) =>
 function PriceCells({ price, columns }: { price?: Price; columns?: string[] }) {
   if (price === undefined) return <span className={styles.ask}>Ask us</span>;
   if (!Array.isArray(price)) return <span className={styles.price}>₹{price}</span>;
-  if (!columns) return <span className={styles.either}>₹{price.join(" / ₹")}</span>;
   return price.map((p, i) => (
     <span key={i} className={styles.price}>
-      <span className="sr-only">{columns[i]}: </span>₹{p}
+      <span className="sr-only">{columns?.[i]}: </span>₹{p}
     </span>
   ));
 }

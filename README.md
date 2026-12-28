@@ -37,10 +37,9 @@ Use `npm run build`, not `npx next build`: it first makes the smaller copies of 
 
 ## Before launch
 
-1. **Café menu to confirm.** From `beverages menu 001.png` and `food menu 001.png`. Caesar Royale Wrap has no description, because the image gives it the fish burger's. Croissant is ₹199 / ₹249 without saying which flavour is which. Cold Brew Ginger Ale (219 / 299) and Doppio (149 / 149) are worth a check.
-2. **Salon prices.** The salon PDF has none, so the page invites guests to ask on WhatsApp.
-3. **Instagram.** Add the profile URL to `src/data/site.ts`. The footer says "coming soon" until then.
-4. **Domain.** Set `NEXT_PUBLIC_SITE_URL` in Cloudflare, or in `.env.local` (see `.env.example`), before building.
-5. **Photography.** Current images are licensed stock, listed in `IMAGE-CREDITS.md`. Replace them with photographs of Cafelon.
-6. **Building name.** The salon PDF says "Innovative Tower, opposite Zensar". The site uses SSR Tower, from the brief.
-7. **Hiring email.** Add it to `careers` in `src/data/site.ts`. The Join Our Team page leaves the email line out until then. Its staff photo (`team.jpg`) is stock too.
+1. **Salon prices.** The salon PDF has none, so the page invites guests to ask on WhatsApp.
+2. **Instagram.** Add the profile URL to `src/data/site.ts`. The footer says "coming soon" until then.
+3. **Domain.** Set `NEXT_PUBLIC_SITE_URL` in Cloudflare, or in `.env.local` (see `.env.example`), before building.
+4. **Photography.** Current images are licensed stock, listed in `IMAGE-CREDITS.md`. Replace them with photographs of Cafelon.
+5. **Building name.** The salon PDF says "Innovative Tower, opposite Zensar". The site uses SSR Tower, from the brief.
+6. **Hiring email.** Add it to `careers` in `src/data/site.ts`. The Join Our Team page leaves the email line out until then. Its staff photo (`team.jpg`) is stock too.

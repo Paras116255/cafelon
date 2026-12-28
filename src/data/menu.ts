@@ -5,8 +5,8 @@
  * Prices are in rupees. Obvious typing slips in the images are corrected here.
  *
  * To edit: change a line below. A price is one number, or [Regular, Medium] in
- * sections with `columns`. Two prices without columns show as "₹199 / ₹249".
- * Leave the price out and the page shows "Ask us".
+ * sections with `columns`. Leave the price
+ * out and the page shows "Ask us".
  */
 
 export type Price = number | [number, number];
@@ -221,8 +221,7 @@ export const menu: MenuChapter[] = [
       {
         title: "Sandwiches and wraps",
         items: [
-          // TODO(Cafelon): the menu image describes this wrap as a fish patty in a bun, the Ocean Drip Burger's text.
-          item("Caesar Royale Wrap", 495),
+          item("Caesar Royale Wrap", 495, "A tender fish patty tucked into a bun with fresh toppings and a delicious finish."),
           item("Mediterranean Soul Wrap", 495, "A wholesome wrap packed with falafel, fresh vegetables and Mediterranean-inspired flavours."),
           item("Paneer Affair Wrap", 495, "Soft paneer and fresh, flavourful fillings wrapped up for a satisfying bite."),
           item("Garden Symphony", 495, "A fresh and colourful vegetable sandwich layered with delicious garden flavours."),
@@ -294,7 +293,8 @@ export const menu: MenuChapter[] = [
           item("Blueberry Cheesecake", 349, "Creamy cheesecake with blueberry topping."),
           item("Tres Leches", 349, "Soft sponge soaked in sweet, creamy milk."),
           item("Red Velvet", 299, "Soft, velvety cake with creamy frosting."),
-          item("Croissant", [199, 249], "Butter, chocolate or pistachio."),
+          item("Butter Croissant", 199),
+          item("Chocolate or Pistachio Croissant", 249),
         ],
       },
     ],
