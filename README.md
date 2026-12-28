@@ -38,8 +38,6 @@ Use `npm run build`, not `npx next build`: it first makes the smaller copies of 
 ## Before launch
 
 1. **Salon prices.** The salon PDF has none, so the page invites guests to ask on WhatsApp.
-2. **Instagram.** Add the profile URL to `src/data/site.ts`. The footer says "coming soon" until then.
-3. **Domain.** Set `NEXT_PUBLIC_SITE_URL` in Cloudflare, or in `.env.local` (see `.env.example`), before building.
-4. **Photography.** Current images are licensed stock, listed in `IMAGE-CREDITS.md`. Replace them with photographs of Cafelon.
-5. **Building name.** The salon PDF says "Innovative Tower, opposite Zensar". The site uses SSR Tower, from the brief.
-6. **Hiring email.** Add it to `careers` in `src/data/site.ts`. The Join Our Team page leaves the email line out until then. Its staff photo (`team.jpg`) is stock too.
+2. **Domain.** Set `NEXT_PUBLIC_SITE_URL` in Cloudflare, or in `.env.local` (see `.env.example`), before building.
+3. **Photography.** Current images are licensed stock, listed in `IMAGE-CREDITS.md`. Replace them with photographs of Cafelon.
+4. **Building name.** The salon PDF says "Innovative Tower, opposite Zensar". The site uses SSR Tower, from the brief.

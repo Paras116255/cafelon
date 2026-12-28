@@ -3,7 +3,7 @@ import { whatsappUrl } from "@/lib/booking";
 import { VenueIcon } from "./icons";
 import styles from "./BookingOptions.module.css";
 
-/** The two booking choices, shared by the dropdown and the floating widget. */
+/** The two booking choices, shown by the floating WhatsApp button. */
 export function BookingOptions({ onChoose }: { onChoose: () => void }) {
   return (
     <ul className={styles.list}>

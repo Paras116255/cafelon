@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { maps, nav, site, venues, type Venue } from "@/data/site";
 import { whatsappUrl } from "@/lib/booking";
-import { VenueIcon } from "./icons";
+import { InstagramIcon, VenueIcon } from "./icons";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -33,13 +33,10 @@ export function Footer() {
                 {n.label}
               </Link>
             ))}
-            {site.instagram ? (
-              <a href={site.instagram} target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
-            ) : (
-              <span className={styles.pending}>Instagram, coming soon</span>
-            )}
+            <a className={styles.social} href={site.instagram} target="_blank" rel="noopener noreferrer">
+              <InstagramIcon />
+              Instagram
+            </a>
           </nav>
 
           <div className={styles.col}>
@@ -54,7 +51,6 @@ export function Footer() {
               </a>
             </address>
             <p>{site.address.landmark}</p>
-            <p>{site.hours.label}</p>
           </div>
 
           <div className={styles.col}>

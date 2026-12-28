@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, site, venues } from "@/data/site";
-import { BookMenu } from "./BookMenu";
+import { nav, venues } from "@/data/site";
+import { BookNow } from "./BookNow";
 import styles from "./Header.module.css";
 
 export function Header() {
@@ -66,7 +66,7 @@ export function Header() {
         </nav>
 
         <div className={styles.end}>
-          <BookMenu align="end" compact />
+          <BookNow compact />
           <button
             ref={toggle}
             type="button"
@@ -96,7 +96,6 @@ export function Header() {
           ))}
         </nav>
         <div className={styles.mobileFoot}>
-          <p>{site.hours.label}</p>
           <p>
             Café <a href={`tel:${venues.cafe.tel}`}>{venues.cafe.phone}</a>
           </p>

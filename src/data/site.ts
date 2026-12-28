@@ -12,9 +12,9 @@ export const site = {
     line3: "Pune 411014",
     landmark: "Next to EON School",
   },
-  hours: { label: "Every day, 10 AM – 11 PM", opens: "10:00", closes: "23:00" },
-  /** TODO(Cafelon): add the profile URL, e.g. "https://www.instagram.com/…". Until then the footer says "Instagram, coming soon". */
-  instagram: "",
+  /** Shown on the contact page only. Also sets the times offered in the booking form. */
+  hours: { label: "Every day, 10 AM to 6 PM", opens: "10:00", closes: "18:00" },
+  instagram: "https://www.instagram.com/thecafelon",
 } as const;
 
 export type Venue = "cafe" | "salon";
@@ -30,9 +30,9 @@ export const venues = {
   },
   salon: {
     label: "Salon",
-    phone: "+91 96653 44661",
-    tel: "+919665344661",
-    whatsapp: "919665344661",
+    phone: "+91 96651 44361",
+    tel: "+919665144361",
+    whatsapp: "919665144361",
     action: "Book a Chair",
     greeting: "Hello Cafelon, I would like to book a chair at the salon.",
   },
@@ -43,8 +43,7 @@ export const careers = {
   phone: venues.cafe.phone,
   tel: venues.cafe.tel,
   whatsapp: venues.cafe.whatsapp,
-  /** TODO(Cafelon): add the hiring email. The page leaves the email line out until then. */
-  email: "",
+  email: "admin@cafelon.in",
 };
 
 /**

@@ -28,11 +28,9 @@ export default function JoinOurTeamPage() {
           <p>
             Ph: <a className="link" href={`tel:${careers.tel}`}>{careers.phone}</a>
           </p>
-          {careers.email && (
-            <p>
-              Email: <a className="link" href={`mailto:${careers.email}`}>{careers.email}</a>
-            </p>
-          )}
+          <p>
+            Email: <a className="link" href={`mailto:${careers.email}`}>{careers.email}</a>
+          </p>
         </div>
 
         <ApplicationForm />

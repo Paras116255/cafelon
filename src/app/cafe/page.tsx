@@ -21,7 +21,7 @@ export default function CafePage() {
     <>
       <PageHero
         title="Coffee, taken seriously. Time, taken slowly."
-        text="Espresso, cold brew, matcha and an all-day kitchen, from 10 in the morning until 11 at night."
+        text="Espresso, cold brew, matcha and an all-day kitchen."
         video={{ name: "cafe", alt: "A barista steaming milk at an espresso machine" }}
       >
         <a className="btn btn-solid" href={whatsappUrl("cafe")} target="_blank" rel="noopener noreferrer">

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 /**
- * Open/close behaviour shared by the Book Now dropdown and the WhatsApp widget:
+ * Open/close behaviour for the WhatsApp widget:
  * closes on Escape, outside press and focus leaving; arrow keys move between links.
  */
 export function useDisclosure() {

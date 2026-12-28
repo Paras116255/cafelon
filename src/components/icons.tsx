@@ -8,9 +8,11 @@ export const WhatsAppIcon = ({ size = 20 }: Props) => (
   </svg>
 );
 
-export const ChevronIcon = ({ size = 12 }: Props) => (
-  <svg width={size} height={size} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
-    <path d="m2 4.25 4 4 4-4" />
+export const InstagramIcon = ({ size = 20 }: Props) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4.25" />
+    <circle cx="17.25" cy="6.75" r="1.1" fill="currentColor" stroke="none" />
   </svg>
 );
 

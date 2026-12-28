@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { BookingDialog } from "@/components/BookingDialog";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
+import { studios } from "@/data/salon";
 import { site, venues } from "@/data/site";
 import "./globals.css";
 
@@ -44,12 +46,11 @@ const address = {
   postalCode: "411014",
   addressCountry: "IN",
 };
-const hours = {
-  "@type": "OpeningHoursSpecification",
-  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-  opens: site.hours.opens,
-  closes: site.hours.closes,
-};
+const serviceOptions = studios.map((s) => ({
+  studio: s.title,
+  services: s.groups.flatMap((g) => g.services.map((x) => x.name)),
+}));
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -61,7 +62,7 @@ const jsonLd = {
       telephone: venues.cafe.tel,
       menu: `${site.url}/cafe#menu`,
       address,
-      openingHoursSpecification: hours,
+      sameAs: site.instagram,
     },
     {
       "@type": "BeautySalon",
@@ -70,7 +71,7 @@ const jsonLd = {
       image: `${site.url}/images/og.jpg`,
       telephone: venues.salon.tel,
       address,
-      openingHoursSpecification: hours,
+      sameAs: site.instagram,
     },
   ],
 };
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <WhatsAppWidget />
+        <BookingDialog serviceOptions={serviceOptions} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

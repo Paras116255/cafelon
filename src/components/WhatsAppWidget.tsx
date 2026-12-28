@@ -18,7 +18,7 @@ export function WhatsAppWidget() {
         className={styles.button}
         aria-expanded={open}
         aria-controls={id}
-        aria-label={open ? "Close booking options" : "Book Now"}
+        aria-label={open ? "Close WhatsApp options" : "Open WhatsApp options"}
         onClick={() => setOpen(!open)}
       >
         {open ? <CloseIcon /> : <WhatsAppIcon size={24} />}

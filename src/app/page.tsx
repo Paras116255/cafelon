@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BookingBand } from "@/components/BookingBand";
-import { BookMenu } from "@/components/BookMenu";
+import { BookNow } from "@/components/BookNow";
 import { HeroVideo, VideoToggle } from "@/components/HeroVideo";
 import { StudioIndex } from "@/components/StudioIndex";
 import { menu } from "@/data/menu";
@@ -32,7 +32,7 @@ const pairings = [
   {
     moment: "An hour to yourself",
     cafe: { name: "Matcha Latte", src: "/images/matcha.jpg" },
-    salon: { name: "Manicure & Pedicure", src: "/images/nails.jpg" },
+    salon: { name: "Manicure & Pedicure", src: "/images/nails-green.jpg" },
   },
   {
     moment: "Before the evening",
@@ -53,10 +53,6 @@ const reasons = [
   {
     title: "Ranges professionals trust",
     text: "Our salon works with L'Oréal, Skeyndor, Kanpeki, Nashi, Schwarzkopf and Pro-liss.",
-  },
-  {
-    title: "Open until late",
-    text: "Every day from 10 in the morning to 11 at night, for early flat whites and last-minute blow dries.",
   },
 ];
 
@@ -85,7 +81,7 @@ export default function Home() {
             <div className="actions">
               <Link className={`btn ${styles.toCafe}`} href="/cafe">Explore Café</Link>
               <Link className={`btn ${styles.toSalon}`} href="/salon">Discover Salon</Link>
-              <BookMenu side="up" align="end" />
+              <BookNow />
             </div>
           </div>
         </div>
@@ -221,8 +217,6 @@ export default function Home() {
           </address>
           <p>
             {site.address.landmark}
-            <br />
-            {site.hours.label}
           </p>
           <div className="actions">
             <a className="btn" href={maps.directions} target="_blank" rel="noopener noreferrer">Open in Maps</a>

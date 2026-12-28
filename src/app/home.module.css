@@ -58,6 +58,34 @@
     gap: 4rem;
   }
 }
+/* Phones: one room above the other, with the words underneath. */
+@media (max-width: 48rem) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .panels {
+    position: relative;
+    grid-template: 1fr 1fr / 1fr;
+    height: 74svh;
+    height: round(74svh, 2px); /* A part pixel shows as a pale line under the video. */
+    /* Ivory only shows as the line between the rooms. */
+    background: linear-gradient(var(--ivory) 90%, var(--charcoal) 90%);
+  }
+  /* The pause button, kept beside the videos. */
+  .hero > button {
+    top: calc(var(--header) + 0.25rem);
+    bottom: auto;
+  }
+  .panels::after {
+    background: linear-gradient(rgb(28 22 19 / 0.6), rgb(28 22 19 / 0.1) 22%, rgb(28 22 19 / 0.1) 70%, var(--charcoal) 98%);
+  }
+  .heroContent {
+    margin-top: -4.5rem;
+    padding-top: 0;
+  }
+}
 @media (max-width: 30rem) {
   .heroContent br {
     display: none;

@@ -34,6 +34,11 @@ html {
   scroll-padding-top: calc(var(--header) + 4.5rem);
   -webkit-text-size-adjust: 100%;
 }
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: var(--charcoal);
+}
 body {
   background: var(--ivory);
   color: var(--espresso);

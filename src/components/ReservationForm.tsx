@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { venues, type Venue } from "@/data/site";
 import {
@@ -52,10 +51,8 @@ function Field({
 }
 
 export function ReservationForm({ serviceOptions }: Props) {
-  // /contact?for=salon opens the form on the salon option.
-  const params = useSearchParams();
   const [booking, setBooking] = useState<Booking>({
-    venue: params.get("for") === "salon" ? "salon" : "cafe",
+    venue: "cafe",
     name: "",
     phone: "",
     date: "",
@@ -90,7 +87,7 @@ export function ReservationForm({ serviceOptions }: Props) {
     setErrors(found);
     const first = (["name", "phone", "date", "time", "guests", "service"] as const).find((k) => found[k]);
     if (first) {
-      form.current?.querySelector<HTMLElement>(`#${first}`)?.focus();
+      form.current?.querySelector<HTMLElement>(`#book-${first}`)?.focus();
       return;
     }
     const url = whatsappUrl(booking.venue, bookingMessage(booking));
@@ -101,12 +98,13 @@ export function ReservationForm({ serviceOptions }: Props) {
   };
 
   const bind = (key: Exclude<keyof Booking, "venue">) => ({
-    id: key,
+    // Prefixed, because the popup shares the page with other forms.
+    id: `book-${key}`,
     name: key,
     value: booking[key],
     onChange: (e: { target: { value: string } }) => set(key, e.target.value),
     "aria-invalid": !!errors[key],
-    "aria-describedby": errors[key] ? `${key}-error` : undefined,
+    "aria-describedby": errors[key] ? `book-${key}-error` : undefined,
   });
 
   return (
@@ -132,16 +130,16 @@ export function ReservationForm({ serviceOptions }: Props) {
       </fieldset>
 
       <div className={styles.fields}>
-        <Field id="name" label="Full name" error={errors.name}>
+        <Field id="book-name" label="Full name" error={errors.name}>
           <input {...bind("name")} type="text" autoComplete="name" required />
         </Field>
-        <Field id="phone" label="Phone number" error={errors.phone}>
+        <Field id="book-phone" label="Phone number" error={errors.phone}>
           <input {...bind("phone")} type="tel" autoComplete="tel" inputMode="tel" required />
         </Field>
-        <Field id="date" label="Date" error={errors.date}>
+        <Field id="book-date" label="Date" error={errors.date}>
           <input {...bind("date")} type="date" min={minDate} required />
         </Field>
-        <Field id="time" label="Time" error={errors.time}>
+        <Field id="book-time" label="Time" error={errors.time}>
           <select {...bind("time")} required>
             <option value="">Choose a time</option>
             {timeSlots.map((t) => (
@@ -150,7 +148,7 @@ export function ReservationForm({ serviceOptions }: Props) {
           </select>
         </Field>
         {booking.venue === "cafe" ? (
-          <Field key="guests" id="guests" label="Number of guests" error={errors.guests} wide>
+          <Field key="guests" id="book-guests" label="Number of guests" error={errors.guests} wide>
             <select {...bind("guests")} required>
               {guestOptions.map((g) => (
                 <option key={g}>{g}</option>
@@ -158,7 +156,7 @@ export function ReservationForm({ serviceOptions }: Props) {
             </select>
           </Field>
         ) : (
-          <Field key="service" id="service" label="Desired salon service" error={errors.service} wide>
+          <Field key="service" id="book-service" label="Desired salon service" error={errors.service} wide>
             <select {...bind("service")} required>
               <option value="">Choose a service</option>
               <option>Not sure yet, please advise</option>
@@ -172,7 +170,7 @@ export function ReservationForm({ serviceOptions }: Props) {
             </select>
           </Field>
         )}
-        <Field id="requests" label="Additional requests (optional)" wide>
+        <Field id="book-requests" label="Additional requests (optional)" wide>
           <textarea {...bind("requests")} rows={3} maxLength={600} />
         </Field>
       </div>

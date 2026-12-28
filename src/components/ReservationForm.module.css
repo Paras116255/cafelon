@@ -1,7 +1,7 @@
 .form {
   display: grid;
   gap: 2.5rem;
-  margin-top: 2rem;
+  margin-top: 1rem;
 }
 .choice {
   display: grid;
