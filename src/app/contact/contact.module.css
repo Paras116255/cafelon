@@ -20,7 +20,7 @@
   font-size: 1.125rem;
   color: var(--espresso);
 }
-.whatsapp {
+.book {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
@@ -29,7 +29,7 @@
   color: var(--gold-deep);
   transition: color 0.3s;
 }
-.whatsapp:hover {
+.book:hover {
   color: var(--espresso);
 }
 .reserve {

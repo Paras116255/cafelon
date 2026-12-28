@@ -37,7 +37,7 @@ Use `npm run build`, not `npx next build`: it first makes the smaller copies of 
 
 ## Before launch
 
-1. **Café prices to supply.** The price list has none for Spiced Latte, Brewed Iced Tea and the three protein shakes. The page shows "Ask us" until a price is added in `src/data/menu.ts`. Worth checking in the sheet: Espresso (Single Shot) at 149 for 450 ml, and Cold Brew Ginger Ale at 219 / 299.
+1. **Café menu to confirm.** From `beverages menu 001.png` and `food menu 001.png`. Caesar Royale Wrap has no description, because the image gives it the fish burger's. Croissant is ₹199 / ₹249 without saying which flavour is which. Cold Brew Ginger Ale (219 / 299) and Doppio (149 / 149) are worth a check.
 2. **Salon prices.** The salon PDF has none, so the page invites guests to ask on WhatsApp.
 3. **Instagram.** Add the profile URL to `src/data/site.ts`. The footer says "coming soon" until then.
 4. **Domain.** Set `NEXT_PUBLIC_SITE_URL` in Cloudflare, or in `.env.local` (see `.env.example`), before building.

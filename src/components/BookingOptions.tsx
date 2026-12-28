@@ -1,8 +1,9 @@
 import { venues, type Venue } from "@/data/site";
 import { whatsappUrl } from "@/lib/booking";
+import { VenueIcon } from "./icons";
 import styles from "./BookingOptions.module.css";
 
-/** The two WhatsApp choices, shared by the dropdown and the floating widget. */
+/** The two booking choices, shared by the dropdown and the floating widget. */
 export function BookingOptions({ onChoose }: { onChoose: () => void }) {
   return (
     <ul className={styles.list}>
@@ -15,10 +16,10 @@ export function BookingOptions({ onChoose }: { onChoose: () => void }) {
             rel="noopener noreferrer"
             onClick={onChoose}
           >
-            <span className={styles[id]} aria-hidden="true" />
+            <VenueIcon venue={id} size={30} />
             <span>
               <span className={styles.action}>{venues[id].action}</span>
-              <span className={styles.detail}>{venues[id].label} WhatsApp</span>
+              <span className={styles.detail}>{venues[id].label}</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </span>
           </a>

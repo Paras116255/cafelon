@@ -4,13 +4,14 @@ import { BookingBand } from "@/components/BookingBand";
 import { PageHero } from "@/components/PageHero";
 import { professionalRanges, studios } from "@/data/salon";
 import { venues } from "@/data/site";
+import { VenueIcon } from "@/components/icons";
 import { whatsappUrl } from "@/lib/booking";
 import styles from "./salon.module.css";
 
 export const metadata: Metadata = {
   title: "Salon & Services",
   description:
-    "Hair, skin, body care, relaxation, makeup and nails at Cafelon Salon in Kharadi, Pune. Explore every service and book a chair on WhatsApp.",
+    "Hair, skin, body care, relaxation, makeup and nails at Cafelon Salon in Kharadi, Pune. Explore every service and book your chair.",
   alternates: { canonical: "/salon" },
 };
 
@@ -25,6 +26,7 @@ export default function SalonPage() {
         video={{ name: "salon", alt: "A makeup artist at work beside a round lit mirror" }}
       >
         <a className="btn btn-solid" href={whatsappUrl("salon")} target="_blank" rel="noopener noreferrer">
+          <VenueIcon venue="salon" />
           {venues.salon.action}
         </a>
         <a className="btn" href="#services">See our services</a>

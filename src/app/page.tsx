@@ -13,7 +13,7 @@ import styles from "./home.module.css";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** Pulled from the menu so names and prices can never drift from it. */
-const signatures = ["Flat White", "Cold Brew", "Matcha Latte", "Truffle Mushroom Pizza", "Makhani Boss"].map(
+const signatures = ["Flat White", "Cold Brew", "Matcha Latte", "Truffle Mushroom Pizza", "Makhani Boss Burger"].map(
   (name) => {
     const item = menu.flatMap((c) => c.sections.flatMap((s) => s.items)).find((i) => i.name === name);
     if (!item) throw new Error(`Home page signature "${name}" is not on the menu`);
@@ -233,7 +233,7 @@ export default function Home() {
 
       <BookingBand
         title="Your table is waiting. So is your chair."
-        text="Tell us when suits you on WhatsApp and we will take it from there."
+        text="Tell us when suits you and we will take it from there."
         image="/images/cafe-interior-dusk.jpg"
       />
     </>

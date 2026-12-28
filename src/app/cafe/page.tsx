@@ -3,6 +3,7 @@ import Image from "next/image";
 import { BookingBand } from "@/components/BookingBand";
 import { MenuBrowser } from "@/components/MenuBrowser";
 import { PageHero } from "@/components/PageHero";
+import { VenueIcon } from "@/components/icons";
 import { menu } from "@/data/menu";
 import { venues } from "@/data/site";
 import { whatsappUrl } from "@/lib/booking";
@@ -24,6 +25,7 @@ export default function CafePage() {
         video={{ name: "cafe", alt: "A barista steaming milk at an espresso machine" }}
       >
         <a className="btn btn-solid" href={whatsappUrl("cafe")} target="_blank" rel="noopener noreferrer">
+          <VenueIcon venue="cafe" />
           {venues.cafe.action}
         </a>
         <a className="btn" href="#menu">See the menu</a>
@@ -51,7 +53,7 @@ export default function CafePage() {
 
       <BookingBand
         title="Save your favourite corner."
-        text="Send us a date and time on WhatsApp. Your table is reserved once we reply."
+        text="Send us a date and time. Your table is reserved once we reply."
         image="/images/iced-table.jpg"
       />
     </>

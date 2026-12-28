@@ -33,6 +33,10 @@
   text-align: center;
   transition: background 0.4s, color 0.4s;
 }
+.choice svg {
+  display: block;
+  margin: 0 auto 0.5rem;
+}
 .choice small {
   display: block;
   margin-top: 0.25rem;

@@ -20,25 +20,9 @@
 .list li + li {
   border-top: 1px solid var(--line);
 }
-/* A cup from above, and a mirror. */
-.cafe,
-.salon {
+.option svg {
   flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 1px solid var(--gold-deep);
-  border-radius: 50%;
-}
-.cafe {
-  background: radial-gradient(circle, var(--espresso) 0 45%, transparent 47%);
-}
-.salon {
-  width: 1.25rem;
-  height: 2rem;
-  margin-inline: 0.25rem;
-  background: var(--sand);
-  background-clip: content-box;
-  padding: 2px;
+  color: var(--gold-deep);
 }
 .action {
   display: block;

@@ -1,3 +1,5 @@
+import type { Venue } from "@/data/site";
+
 type Props = { size?: number };
 
 export const WhatsAppIcon = ({ size = 20 }: Props) => (
@@ -17,3 +19,23 @@ export const CloseIcon = ({ size = 20 }: Props) => (
     <path d="m4 4 12 12M16 4 4 16" />
   </svg>
 );
+
+/** A café table with two chairs. */
+const TableIcon = ({ size = 20 }: Props) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 10h10M12 10v9.5M9.5 19.5h5" />
+    <path d="M2.5 6v13.5M2.5 14h4v5.5M21.5 6v13.5M21.5 14h-4v5.5" />
+  </svg>
+);
+
+/** A salon styling chair. */
+const ChairIcon = ({ size = 20 }: Props) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4.5 2.5h3M6 2.5 7.5 13.5M7.5 13.5h9a1 1 0 0 1 0 3h-8a1 1 0 0 1-1-1z" />
+    <path d="M7 9.5h8v4M12 16.5v4.5M8 21h8M17.5 15.5l2 3.5h2" />
+  </svg>
+);
+
+/** A table for the café, a styling chair for the salon. */
+export const VenueIcon = ({ venue, size }: Props & { venue: Venue }) =>
+  venue === "cafe" ? <TableIcon size={size} /> : <ChairIcon size={size} />;

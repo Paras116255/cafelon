@@ -13,6 +13,7 @@ import {
   type Booking,
   type BookingErrors,
 } from "@/lib/booking";
+import { VenueIcon } from "./icons";
 import styles from "./ReservationForm.module.css";
 
 type Props = { serviceOptions: { studio: string; services: string[] }[] };
@@ -122,6 +123,7 @@ export function ReservationForm({ serviceOptions }: Props) {
               onChange={() => setVenue(c.venue)}
             />
             <span>
+              <VenueIcon venue={c.venue} size={28} />
               {c.title}
               <small>{venues[c.venue].label}</small>
             </span>
@@ -176,7 +178,7 @@ export function ReservationForm({ serviceOptions }: Props) {
       </div>
 
       <div className={styles.submit}>
-        <button type="submit" className="btn btn-solid">Continue on WhatsApp</button>
+        <button type="submit" className="btn btn-solid">Book Now</button>
         <p>
           This opens WhatsApp with your details filled in, ready for you to send. Your reservation is
           confirmed once Cafelon replies.

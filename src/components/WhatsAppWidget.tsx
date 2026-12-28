@@ -18,13 +18,13 @@ export function WhatsAppWidget() {
         className={styles.button}
         aria-expanded={open}
         aria-controls={id}
-        aria-label={open ? "Close WhatsApp booking" : "Book on WhatsApp"}
+        aria-label={open ? "Close booking options" : "Book Now"}
         onClick={() => setOpen(!open)}
       >
         {open ? <CloseIcon /> : <WhatsAppIcon size={24} />}
       </button>
       <div id={id} className={styles.panel} data-panel data-open={open} inert={!open}>
-        <p className={styles.heading}>Book on WhatsApp</p>
+        <p className={styles.heading}>Book Now</p>
         <BookingOptions onChoose={() => setOpen(false)} />
       </div>
     </div>

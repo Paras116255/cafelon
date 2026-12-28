@@ -142,6 +142,10 @@
 .price {
   font-variant-numeric: tabular-nums;
 }
+.either {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
 .ask {
   flex: none;
   color: var(--gold-deep);

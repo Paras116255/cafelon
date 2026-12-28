@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHero } from "@/components/PageHero";
 import { ReservationForm } from "@/components/ReservationForm";
-import { WhatsAppIcon } from "@/components/icons";
+import { VenueIcon } from "@/components/icons";
 import { maps, site, venues, type Venue } from "@/data/site";
 import { studios } from "@/data/salon";
 import { whatsappUrl } from "@/lib/booking";
@@ -54,8 +54,8 @@ export default function ContactPage() {
                 <p>
                   <a href={`tel:${venues[v].tel}`}>{venues[v].phone}</a>
                 </p>
-                <a className={styles.whatsapp} href={whatsappUrl(v)} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon size={18} />
+                <a className={styles.book} href={whatsappUrl(v)} target="_blank" rel="noopener noreferrer">
+                  <VenueIcon venue={v} size={22} />
                   {venues[v].action}
                 </a>
               </div>

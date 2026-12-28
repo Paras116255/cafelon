@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { maps, nav, site, venues, type Venue } from "@/data/site";
 import { whatsappUrl } from "@/lib/booking";
+import { VenueIcon } from "./icons";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -18,6 +19,7 @@ export function Footer() {
             <div className="actions">
               {(Object.keys(venues) as Venue[]).map((v) => (
                 <a key={v} className="btn" href={whatsappUrl(v)} target="_blank" rel="noopener noreferrer">
+                  <VenueIcon venue={v} />
                   {venues[v].action}
                 </a>
               ))}

@@ -31,6 +31,7 @@ Replace with photographs of Cafelon itself when available: keep the same file na
 | woman-coffee.jpg | Joey Nicotra | https://unsplash.com/photos/a-person-holding-a-cup-6fquhYo1YnE |
 | iced-table.jpg | Soyoung HAN | https://unsplash.com/photos/iced-coffee-on-a-wooden-table-near-window-f4q4QejWENw |
 | team.jpg | Vitaly Gariev | https://unsplash.com/photos/two-smiling-cafe-workers-stand-behind-a-counter-2oGwk-qFAhE |
+| dessert.jpg | Tina Guina | https://unsplash.com/photos/sliced-of-cake-on-black-plate-s8_7AqkzCWY |
 
 # Video credits
 

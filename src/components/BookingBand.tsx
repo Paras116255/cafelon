@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { venues, type Venue } from "@/data/site";
 import { whatsappUrl } from "@/lib/booking";
+import { VenueIcon } from "./icons";
 import styles from "./BookingBand.module.css";
 
 type Props = {
@@ -29,6 +30,7 @@ export function BookingBand({ title, text, image, lead = "cafe" }: Props) {
               target="_blank"
               rel="noopener noreferrer"
             >
+              <VenueIcon venue={v} />
               {venues[v].action}
             </a>
           ))}
