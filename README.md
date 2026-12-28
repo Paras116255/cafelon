@@ -16,6 +16,7 @@ npm run typecheck
 | Address, hours, phone numbers, Instagram, map | `src/data/site.ts` |
 | Café menu and prices | `src/data/menu.ts` |
 | Salon services (add `price` to show one) | `src/data/salon.ts` |
+| Subscription prices, what is included, rules | `src/data/subscriptions.ts` |
 | Hiring phone and email | `careers` in `src/data/site.ts` |
 | WhatsApp messages and form rules | `src/lib/booking.ts`, `src/lib/application.ts` |
 | Colours, type and buttons | `src/app/globals.css` |

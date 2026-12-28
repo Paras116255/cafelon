@@ -3,6 +3,7 @@ import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BookingDialog } from "@/components/BookingDialog";
+import { SubscriptionTag } from "@/components/SubscriptionTag";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { studios } from "@/data/salon";
 import { site, venues } from "@/data/site";
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <SubscriptionTag />
         <WhatsAppWidget />
         <BookingDialog serviceOptions={serviceOptions} />
         <script
