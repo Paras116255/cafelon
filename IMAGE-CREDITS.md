@@ -32,7 +32,7 @@ Replace with photographs of Cafelon itself when available: keep the same file na
 | iced-table.jpg | Soyoung HAN | https://unsplash.com/photos/iced-coffee-on-a-wooden-table-near-window-f4q4QejWENw |
 | team.jpg | Vitaly Gariev | https://unsplash.com/photos/two-smiling-cafe-workers-stand-behind-a-counter-2oGwk-qFAhE |
 | dessert.jpg | Tina Guina | https://unsplash.com/photos/sliced-of-cake-on-black-plate-s8_7AqkzCWY |
-| nails-green.jpg | Margarita Yutsaytis | https://unsplash.com/photos/close-up-of-a-hand-with-bright-yellow-fingernails-Jn1ZW70zPRw |
+| nails-marble.jpg | Stefan Vibes | https://unsplash.com/photos/hand-with-green-marble-nail-art-njm4AYjp0UA |
 
 # Video credits
 

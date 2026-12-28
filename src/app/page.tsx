@@ -32,7 +32,7 @@ const pairings = [
   {
     moment: "An hour to yourself",
     cafe: { name: "Matcha Latte", src: "/images/matcha.jpg" },
-    salon: { name: "Manicure & Pedicure", src: "/images/nails-green.jpg" },
+    salon: { name: "Manicure & Pedicure", src: "/images/nails-marble.jpg" },
   },
   {
     moment: "Before the evening",
