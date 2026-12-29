@@ -32,7 +32,6 @@ Replace with photographs of Cafelon itself when available: keep the same file na
 | iced-table.jpg | Soyoung HAN | https://unsplash.com/photos/iced-coffee-on-a-wooden-table-near-window-f4q4QejWENw |
 | team.jpg | Vitaly Gariev | https://unsplash.com/photos/two-smiling-cafe-workers-stand-behind-a-counter-2oGwk-qFAhE |
 | dessert.jpg | Tina Guina | https://unsplash.com/photos/sliced-of-cake-on-black-plate-s8_7AqkzCWY |
-| nails-marble.jpg | Stefan Vibes | https://unsplash.com/photos/hand-with-green-marble-nail-art-njm4AYjp0UA |
 
 # Video credits
 
@@ -45,3 +44,5 @@ To replace one, supply `public/videos/<name>.mp4`, `public/videos/<name>-small.m
 | home-salon | https://mixkit.co/free-stock-video/makeup-artist-applying-highlighter-40541/ |
 | cafe | https://mixkit.co/free-stock-video/serving-coffee-in-a-cup-at-a-coffee-shop-3574/ |
 | salon | https://mixkit.co/free-stock-video/makeup-artist-working-in-her-beauty-salon-40540/ |
+
+Not from Unsplash: `nails-matcha.jpg` was supplied by the owner, from byrdie.com (2-cb60477badf5405db50c881d76c5df23.jpg).
