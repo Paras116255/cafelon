@@ -4,8 +4,8 @@ export const site = {
   tagline: "Sip. Style. Relax.",
   description:
     "Cafelon is a café and salon under one roof in Kharadi, Pune. Exceptional coffee, an all-day kitchen, and hair, skin, nail and makeup studios.",
-  /** Set NEXT_PUBLIC_SITE_URL to the live domain when deploying. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** The live address, used for Google, the sitemap and link previews. NEXT_PUBLIC_SITE_URL overrides it. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://cafelon.in",
   address: {
     line1: "Shop A6 & A7, SSR Tower",
     line2: "South Main Road, Kharadi",

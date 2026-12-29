@@ -30,7 +30,7 @@ The site is exported as plain files, so it needs no server. `wrangler.jsonc` tel
 | --- | --- |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
-| Build variable | `NEXT_PUBLIC_SITE_URL` = the live address, starting with `https://` |
+| Build variable | None needed. `NEXT_PUBLIC_SITE_URL` overrides the live address set in `src/data/site.ts` |
 
 The `name` in `wrangler.jsonc` must match the project's name in Cloudflare.
 
@@ -39,6 +39,6 @@ Use `npm run build`, not `npx next build`: it first makes the smaller copies of 
 ## Before launch
 
 1. **Salon prices.** The salon PDF has none, so the page invites guests to ask on WhatsApp.
-2. **Domain.** Set `NEXT_PUBLIC_SITE_URL` in Cloudflare, or in `.env.local` (see `.env.example`), before building.
+2. **Domain.** The site uses `https://cafelon.in`. If that changes, update `url` in `src/data/site.ts`.
 3. **Photography.** Current images are licensed stock, listed in `IMAGE-CREDITS.md`. Replace them with photographs of Cafelon.
 4. **Building name.** The salon PDF says "Innovative Tower, opposite Zensar". The site uses SSR Tower, from the brief.
