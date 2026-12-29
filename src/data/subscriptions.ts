@@ -1,3 +1,4 @@
+import { menu } from "./menu";
 import type { Venue } from "./site";
 
 /**
@@ -13,30 +14,40 @@ export type Plan = {
   summary: string;
   /** Rupees for the whole period. */
   price: number;
-  includes: string[];
+  includes: { label?: string; text: string }[];
   /** Whose WhatsApp the request goes to. */
   venue: Venue;
 };
 
-export const period = "3 months";
+export const period = "6 months";
 
-const DRINKS = 20;
+const DRINKS = 180;
 const CAFE = 3999;
 const SALON = 3999;
 const BOTH = 6999;
 
 export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
+/** Names must match the café menu. The build stops if one does not. */
+const drinks = (...names: string[]) => {
+  const onMenu = menu.flatMap((c) => c.sections.flatMap((s) => s.items.map((i) => i.name)));
+  for (const n of names)
+    if (!onMenu.includes(n)) throw new Error(`Subscription drink "${n}" is not on the menu`);
+  return names.join(", ");
+};
+
 export const plans: Plan[] = [
   {
     id: "cafe",
     name: "Café",
-    summary: "Your coffee, sorted for the season.",
+    summary: "Your coffee, sorted for six months.",
     price: CAFE,
     includes: [
-      `${DRINKS} drinks, whenever you like`,
-      "Any regular-size hot, iced or cold brew",
-      `About ${rupees(Math.round(CAFE / DRINKS))} a drink`,
+      { text: `${DRINKS} drinks, regular size, from this list` },
+      { label: "Hot coffees", text: drinks("Cappuccino", "Latte", "Hot Chocolate") },
+      { label: "Iced coffees", text: drinks("Iced Americano", "Iced Café Latte", "Vietnamese Cold Coffee") },
+      { label: "Frappes", text: drinks("Coffee Frappe", "Hazelnut Frappe", "Mocha Frappe") },
+      { label: "Iced teas", text: drinks("Mint Mojito", "Peach Barrel Iced Tea") },
     ],
     venue: "cafe",
   },
@@ -45,7 +56,10 @@ export const plans: Plan[] = [
     name: "Salon",
     summary: "Regular care, without the planning.",
     price: SALON,
-    includes: ["1 hair wash and blow dry", "1 facial clean-up", "1 manicure", "1 pedicure"],
+    includes: [
+      { label: "Men", text: "Unlimited haircuts and beard trims" },
+      { label: "Women", text: "Threading and upper lip, plus 10 head washes" },
+    ],
     venue: "salon",
   },
   {
@@ -54,9 +68,9 @@ export const plans: Plan[] = [
     summary: "The cup and the chair, together.",
     price: BOTH,
     includes: [
-      "Everything in Café",
-      "Everything in Salon",
-      `${rupees(CAFE + SALON - BOTH)} less than taking them separately`,
+      { text: "Everything in Café" },
+      { text: "Everything in Salon, men’s or women’s" },
+      { text: `${rupees(CAFE + SALON - BOTH)} less than taking them separately` },
     ],
     venue: "cafe",
   },
@@ -65,11 +79,11 @@ export const plans: Plan[] = [
 export const rules = [
   {
     title: "How long does it last?",
-    text: "Three months from the day it starts. It does not renew by itself.",
+    text: "Six months from the day it starts. It does not renew by itself.",
   },
   {
     title: "What if I don’t use everything?",
-    text: "Unused drinks and services end with the three months and do not carry over.",
+    text: "Unused drinks and services end with the six months and do not carry over.",
   },
   {
     title: "Can I share it?",
@@ -81,6 +95,6 @@ export const rules = [
   },
   {
     title: "What costs extra?",
-    text: "Food, medium sizes, other drinks and other salon services are charged at the usual price.",
+    text: "Food, medium sizes, drinks not on the list and other salon services are charged at the usual price.",
   },
 ];

@@ -48,7 +48,7 @@ export default function SubscriptionPage() {
           <div className={`${styles.head} enter`}>
             <h1 className="display">Make it a ritual.</h1>
             <p className="lede">
-              Three months of the café, the salon, or both. Taken together, they cost less.
+              Six months of the café, the salon, or both. Taken together, they cost less.
             </p>
           </div>
 
@@ -68,7 +68,10 @@ export default function SubscriptionPage() {
                 </p>
                 <ul className={styles.includes}>
                   {p.includes.map((x) => (
-                    <li key={x}>{x}</li>
+                    <li key={x.text}>
+                      {x.label && <span className={styles.label}>{x.label}</span>}
+                      {x.text}
+                    </li>
                   ))}
                 </ul>
                 <a
